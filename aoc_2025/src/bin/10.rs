@@ -5,7 +5,6 @@ use const_format::concatcp;
 use std::collections::HashMap;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
-use std::usize::MAX;
 use std::hash::{Hash, DefaultHasher, Hasher};
 
 const DAY: &str = "10";
@@ -80,7 +79,7 @@ impl Machine {
     fn min_light_pressed(&self) -> usize {
         // create all possible combination of button presses
         // find the minimum number of presses that turns off all lights
-        let mut min_presses = MAX;
+        let mut min_presses = usize::MAX;
         for (combo, presses) in Machine::get_combinations(&self.buttons, self.lights.len()) {
             if self
                 .lights
@@ -123,7 +122,7 @@ impl Machine {
             return result;
         }
 
-        let mut min_presses = MAX;
+        let mut min_presses = usize::MAX;
 
         // find the possible button combinations that can reach the current joltage state
         for (combo, presses) in combinations {
@@ -150,7 +149,7 @@ impl Machine {
             let new_presses =
                 Machine::min_joltage_pressed_helper(combinations, &new_joltages, cache);
 
-            if new_presses != MAX {
+            if new_presses != usize::MAX {
                 min_presses = min_presses.min(combo.len() + 2 * new_presses);
             }
         }

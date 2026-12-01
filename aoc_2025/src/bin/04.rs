@@ -6,7 +6,6 @@ use itertools::Itertools;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
 use std::ops::{Add, Sub};
-use std::usize::MAX;
 
 const DAY: &str = "04";
 const INPUT_FILE: &str = concatcp!("input/", DAY, ".txt");
@@ -153,7 +152,7 @@ fn main() -> Result<()> {
             .flatten()
             .map(|line| line.into_bytes())
             .collect_vec();
-        Ok(remove_papers(&mut papers, MAX))
+        Ok(remove_papers(&mut papers, usize::MAX))
     }
 
     assert_eq!(43, part2(BufReader::new(TEST.as_bytes()))?);
