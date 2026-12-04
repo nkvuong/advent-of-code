@@ -11,8 +11,8 @@ const INPUT_FILE: &str = concatcp!("input/", DAY, ".txt");
 fn main() -> Result<()> {
     start_day(DAY);
 
-    fn walk_distance(steps: impl IntoIterator<Item = (usize, usize)>) -> usize {
-        let (_, distance) = steps.into_iter().filter(|&(_, count)| count > 0).fold(
+    fn walk_distance<I: Iterator<Item = (usize, usize)>>(steps: I) -> usize {
+        let (_, distance) = steps.filter(|&(_, count)| count > 0).fold(
             (0, 0),
             |(pos, dist), (new_pos, count)| {
                 let first_step = (new_pos + 5 - pos) % 6 + 1;
