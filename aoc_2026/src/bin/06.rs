@@ -5,7 +5,6 @@ use const_format::concatcp;
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::fs::File;
 use std::io::{BufRead, BufReader};
-use std::ops::{Add, Sub};
 
 const DAY: &str = "06";
 const INPUT_FILE: &str = concatcp!("input/", DAY, ".txt");
@@ -19,26 +18,6 @@ const TEST: &str = "\
 3-1
 8-3
 ";
-
-#[derive(PartialEq, Eq, Clone, Copy, Debug)]
-struct Coord {
-    x: isize,
-    y: isize,
-}
-
-impl Add for Coord {
-    type Output = Self;
-    fn add(self, rhs: Self) -> Self {
-        Self { x: self.x + rhs.x, y: self.y + rhs.y }
-    }
-}
-
-impl Sub for Coord {
-    type Output = Self;
-    fn sub(self, rhs: Self) -> Self {
-        Self { x: self.x - rhs.x, y: self.y - rhs.y }
-    }
-}
 
 struct Graph {
     ids: Vec<usize>,            // dense index -> original node ID
@@ -233,7 +212,7 @@ fn main() -> Result<()> {
         (3, Coord { x: 56, y: 35 }),
     ];
     let pos = time_snippet!(graph.solve_coord(&anchors, 2026));
-    println!("Result = {:?}", pos);
+    println!("Result = {}", pos.unwrap());
     //endregion
 
     Ok(())
