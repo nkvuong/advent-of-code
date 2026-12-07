@@ -7,8 +7,7 @@ edition = "2024"
 anyhow = "1.0.100"
 code-timing-macros = { version = "0.0.6", features = ["tracing"] }
 const_format = "0.2.35"
-
-# Additional recommended dependencies
+itertools = "0.15.0"
 
 [features]
 tracing = []
