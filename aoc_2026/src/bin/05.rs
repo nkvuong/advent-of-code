@@ -1,10 +1,10 @@
 use anyhow::*;
 use aoc_2026::*;
-use code_timing_macros::time_snippet;
 use const_format::concatcp;
 use std::collections::{HashSet, VecDeque};
 use std::fs::File;
 use std::io::{BufRead, BufReader};
+use std::time::Instant;
 
 const DAY: &str = "05";
 const INPUT_FILE: &str = concatcp!("input/", DAY, ".txt");
@@ -128,7 +128,7 @@ fn main() -> Result<()> {
         // Starting display is 0 + 0 button presses
         visited.insert(0);
         queue.push_back((0, 0));
-        
+
         // do a BFS search
         while let Some((current, presses)) = queue.pop_front() {
             // Stop searching this branch if we've hit the press limit
@@ -161,10 +161,10 @@ fn main() -> Result<()> {
             None
         )?
     );
-
+    let start = Instant::now();
     let input_file = BufReader::new(File::open(INPUT_FILE)?);
-    let result = time_snippet!(find_reachable(input_file, Some(3), None)?);
-    println!("Result = {}", result);
+    let result = find_reachable(input_file, Some(3), None)?;
+    println!("Result = {} took {:?}", result, start.elapsed());
     //endregion
 
     //region Part 2
@@ -178,9 +178,10 @@ fn main() -> Result<()> {
             Some(9999)
         )?
     );
+    let start = Instant::now();
     let input_file = BufReader::new(File::open(INPUT_FILE)?);
-    let result = time_snippet!(find_reachable(input_file, None, Some(9999))?);
-    println!("Result = {}", result);
+    let result = find_reachable(input_file, None, Some(9999))?;
+    println!("Result = {} took {:?}", result, start.elapsed());
     //endregion
 
     Ok(())

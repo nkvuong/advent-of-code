@@ -1,9 +1,9 @@
 use anyhow::*;
 use aoc_2026::*;
-use code_timing_macros::time_snippet;
 use const_format::concatcp;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
+use std::time::Instant;
 
 const DAY: &str = "04";
 const INPUT_FILE: &str = concatcp!("input/", DAY, ".txt");
@@ -77,7 +77,7 @@ fn main() -> Result<()> {
         0
     }
 
-    fn count_instructions<R: BufRead>(reader: R, strip_newline: bool) -> Result<usize> {        
+    fn count_instructions<R: BufRead>(reader: R, strip_newline: bool) -> Result<usize> {
         let mut num_ins = 0;
         let documents: Vec<String> = reader.lines().flatten().collect();
         if strip_newline {
@@ -92,21 +92,27 @@ fn main() -> Result<()> {
     //region Part 1
     println!("=== Part 1 ===");
 
-    assert_eq!(16, count_instructions(BufReader::new(TEST.as_bytes()), false)?);
-
+    assert_eq!(
+        16,
+        count_instructions(BufReader::new(TEST.as_bytes()), false)?
+    );
+    let start = Instant::now();
     let input_file = BufReader::new(File::open(INPUT_FILE)?);
-    let result = time_snippet!(count_instructions(input_file, false)?);
-    println!("Result = {}", result);
+    let result = count_instructions(input_file, false)?;
+    println!("Result = {} took {:?}", result, start.elapsed());
     //endregion
 
     //region Part 2
     println!("=== Part 2 ===");
 
-    assert_eq!(16, count_instructions(BufReader::new(TEST2.as_bytes()), true)?);
-
+    assert_eq!(
+        16,
+        count_instructions(BufReader::new(TEST2.as_bytes()), true)?
+    );
+    let start = Instant::now();
     let input_file = BufReader::new(File::open(INPUT_FILE)?);
-    let result = time_snippet!(count_instructions(input_file, true)?);
-    println!("Result = {}", result);    
+    let result = count_instructions(input_file, true)?;
+    println!("Result = {} took {:?}", result, start.elapsed());
     //endregion
 
     Ok(())

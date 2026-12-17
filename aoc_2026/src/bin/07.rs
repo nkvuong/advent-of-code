@@ -1,10 +1,10 @@
 use anyhow::*;
 use aoc_2026::*;
-use code_timing_macros::time_snippet;
 use const_format::concatcp;
 use std::collections::HashMap;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
+use std::time::Instant;
 
 const DAY: &str = "07";
 const INPUT_FILE: &str = concatcp!("input/", DAY, ".txt");
@@ -189,17 +189,18 @@ fn main() -> Result<()> {
         Some(Coord { x: 10185, y: 13797 }),
         find_item(BufReader::new(TEST.as_bytes()), "SHOVEL")
     );
-
+    let start = Instant::now();
     let input_file = BufReader::new(File::open(INPUT_FILE)?);
-    let result = time_snippet!(find_item(input_file, "SHOVEL"));
-    println!("Result = {}", result.unwrap());
+    let result = find_item(input_file, "SHOVEL");
+    println!("Result = {} took {:?}", result.unwrap(), start.elapsed());
     //endregion
 
     //region Part 2
     println!("=== Part 2 ===");
+    let start = Instant::now();
     let input_file = BufReader::new(File::open(INPUT_FILE)?);
-    let result = time_snippet!(find_item(input_file, "X"));
-    println!("Result = {}", result.unwrap());
+    let result = find_item(input_file, "X");
+    println!("Result = {} took {:?}", result.unwrap(), start.elapsed());
     //endregion
 
     Ok(())

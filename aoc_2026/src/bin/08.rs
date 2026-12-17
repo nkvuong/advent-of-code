@@ -1,9 +1,9 @@
 use anyhow::*;
 use aoc_2026::*;
-use code_timing_macros::time_snippet;
 use const_format::concatcp;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
+use std::time::Instant;
 
 const DAY: &str = "08";
 const INPUT_FILE: &str = concatcp!("input/", DAY, ".txt");
@@ -59,19 +59,22 @@ fn main() -> Result<()> {
     //region Part 1
     println!("=== Part 1 ===");
     assert_eq!("dceacbed", solve_password(BufReader::new(TEST.as_bytes())));
-
+    let start = Instant::now();
     println!(
-        "Result = {}",
-        time_snippet!(solve_password(BufReader::new(File::open(INPUT_FILE)?)))
+        "Result = {} took {:?}",
+        solve_password(BufReader::new(File::open(INPUT_FILE)?)),
+        start.elapsed()
     );
     //endregion
 
     //region Part 2
     println!("=== Part 2 ===");
     assert_eq!("edebcaac", solve_password(BufReader::new(TEST2.as_bytes())));
+    let start = Instant::now();
     println!(
-        "Result = {}",
-        time_snippet!(solve_password(BufReader::new(File::open(INPUT_FILE_2)?)))
+        "Result = {} took {:?}",
+        solve_password(BufReader::new(File::open(INPUT_FILE_2)?)),
+        start.elapsed()
     );
     //endregion
 

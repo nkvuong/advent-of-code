@@ -1,9 +1,9 @@
 use anyhow::*;
 use aoc_2026::*;
-use code_timing_macros::time_snippet;
 use const_format::concatcp;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
+use std::time::Instant;
 
 const DAY: &str = "02";
 const INPUT_FILE: &str = concatcp!("input/", DAY, ".txt");
@@ -40,9 +40,10 @@ fn main() -> Result<()> {
     assert_eq!(16, part1(BufReader::new("obbvb".as_bytes()))?);
     assert_eq!(35, part1(BufReader::new("vvvvvv".as_bytes()))?);
 
+    let start = Instant::now();
     let input_file = BufReader::new(File::open(INPUT_FILE)?);
-    let result = time_snippet!(part1(input_file)?);
-    println!("Result = {}", result);
+    let result = part1(input_file)?;
+    println!("Result = {} took {:?}", result, start.elapsed());
     //endregion
 
     //region Part 2
@@ -64,9 +65,10 @@ fn main() -> Result<()> {
     assert_eq!(33, part2(BufReader::new("vrvbvg".as_bytes()))?);
     assert_eq!(103, part2(BufReader::new("roygbvroygbvroygbv".as_bytes()))?);
 
+    let start = Instant::now();
     let input_file = BufReader::new(File::open(INPUT_FILE)?);
-    let result = time_snippet!(part2(input_file)?);
-    println!("Result = {}", result);
+    let result = part2(input_file)?;
+    println!("Result = {} took {:?}", result, start.elapsed());
     //endregion
 
     Ok(())

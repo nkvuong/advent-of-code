@@ -1,9 +1,9 @@
 use anyhow::*;
 use aoc_2026::*;
-use code_timing_macros::time_snippet;
 use const_format::concatcp;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
+use std::time::Instant;
 
 const DAY: &str = "09";
 const INPUT_FILE: &str = concatcp!("input/", DAY, ".txt");
@@ -292,19 +292,19 @@ fn main() -> Result<()> {
     let mut p1 = test_board.clone();
     let _ = p1.propagate(false);
     assert_eq!(290521, p1.print_time());
-
+    let start = Instant::now();
     p1 = board.clone();
     let _ = p1.propagate(false);
-    let result = time_snippet!(p1.print_time());
-    println!("Result = {}", result);
+    let result = p1.print_time();
+    println!("Result = {} took {:?}", result, start.elapsed());
     //endregion
 
     //region Part 2
     println!("=== Part 2 ===");
     assert_eq!(662985, test_board.solve().unwrap().print_time());
-
-    let result = time_snippet!(board.solve().unwrap().print_time());
-    println!("Result = {}", result);
+    let start = Instant::now();
+    let result = board.solve().unwrap().print_time();
+    println!("Result = {} took {:?}", result, start.elapsed());
     //endregion
 
     Ok(())

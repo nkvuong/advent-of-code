@@ -1,10 +1,10 @@
 use anyhow::*;
 use aoc_2025::*;
-use code_timing_macros::time_snippet;
 use const_format::concatcp;
 use std::collections::HashSet;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
+use std::time::Instant;
 
 const DAY: &str = "07";
 const INPUT_FILE: &str = concatcp!("input/", DAY, ".txt");
@@ -48,7 +48,9 @@ fn main() -> Result<()> {
                 for beam in beams {
                     let ch = line.chars().nth(beam).unwrap();
                     match ch {
-                        '.' => {new_beams.insert(beam);}, // keep the beam
+                        '.' => {
+                            new_beams.insert(beam);
+                        } // keep the beam
                         '^' => {
                             // split the beam
                             if beam > 0 {
@@ -71,10 +73,10 @@ fn main() -> Result<()> {
     }
 
     assert_eq!(21, part1(BufReader::new(TEST.as_bytes()))?);
-
+    let start = Instant::now();
     let input_file = BufReader::new(File::open(INPUT_FILE)?);
-    let result = time_snippet!(part1(input_file)?);
-    println!("Result = {}", result);
+    let result = part1(input_file)?;
+    println!("Result = {} took {:?}", result, start.elapsed());
     //endregion
 
     //region Part 2
@@ -102,10 +104,10 @@ fn main() -> Result<()> {
     }
 
     assert_eq!(40, part2(BufReader::new(TEST.as_bytes()))?);
-
+    let start = Instant::now();
     let input_file = BufReader::new(File::open(INPUT_FILE)?);
-    let result = time_snippet!(part2(input_file)?);
-    println!("Result = {}", result);
+    let result = part2(input_file)?;
+    println!("Result = {} took {:?}", result, start.elapsed());
     //endregion
 
     Ok(())

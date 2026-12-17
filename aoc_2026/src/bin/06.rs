@@ -1,10 +1,10 @@
 use anyhow::*;
 use aoc_2026::*;
-use code_timing_macros::time_snippet;
 use const_format::concatcp;
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::fs::File;
 use std::io::{BufRead, BufReader};
+use std::time::Instant;
 
 const DAY: &str = "06";
 const INPUT_FILE: &str = concatcp!("input/", DAY, ".txt");
@@ -20,9 +20,9 @@ const TEST: &str = "\
 ";
 
 struct Graph {
-    ids: Vec<usize>,            // dense index -> original node ID
+    ids: Vec<usize>,               // dense index -> original node ID
     idx_of: HashMap<usize, usize>, // original node ID -> dense index
-    edges: Vec<Vec<usize>>,     // dense adjacency list
+    edges: Vec<Vec<usize>>,        // dense adjacency list
 }
 
 impl Graph {
@@ -45,7 +45,8 @@ impl Graph {
         let mut ids: Vec<usize> = raw.keys().copied().collect();
         ids.sort_unstable_by_key(|u| std::cmp::Reverse(raw[u].len()));
 
-        let idx_of: HashMap<usize, usize> = ids.iter().enumerate().map(|(i, &id)| (id, i)).collect();
+        let idx_of: HashMap<usize, usize> =
+            ids.iter().enumerate().map(|(i, &id)| (id, i)).collect();
         let edges = ids
             .iter()
             .map(|id| raw[id].iter().map(|v| idx_of[v]).collect())
@@ -104,7 +105,9 @@ impl Graph {
 
         // Check if two neighbors of `start` share a 4-cycle corner (meaning they are orthogonal)
         let share_cycle = |a: usize, b: usize| {
-            self.edges[a].iter().any(|&w| w != start && self.has_edge(b, w))
+            self.edges[a]
+                .iter()
+                .any(|&w| w != start && self.has_edge(b, w))
         };
 
         let ortho = (0..nbrs.len()).find_map(|i| {
@@ -189,9 +192,10 @@ fn main() -> Result<()> {
     let test_graph = Graph::from_reader(BufReader::new(TEST.as_bytes()));
     assert_eq!(6, test_graph.find_middle());
 
+    let start = Instant::now();
     let graph = Graph::from_reader(BufReader::new(File::open(INPUT_FILE)?));
-    let center = time_snippet!(graph.find_middle());
-    println!("Result = {}", center);
+    let center = graph.find_middle();
+    println!("Result = {} took {:?}", center, start.elapsed());
     //endregion
 
     //region Part 2
@@ -205,14 +209,14 @@ fn main() -> Result<()> {
         Some(Coord { x: 12, y: 22 }),
         test_graph.solve_coord(&test_anchors, 7)
     );
-
+    let start = Instant::now();
     let anchors = [
         (1, Coord { x: 47, y: 30 }),
         (2, Coord { x: 29, y: 59 }),
         (3, Coord { x: 56, y: 35 }),
     ];
-    let pos = time_snippet!(graph.solve_coord(&anchors, 2026));
-    println!("Result = {}", pos.unwrap());
+    let pos = graph.solve_coord(&anchors, 2026);
+    println!("Result = {} took {:?}", pos.unwrap(), start.elapsed());
     //endregion
 
     Ok(())

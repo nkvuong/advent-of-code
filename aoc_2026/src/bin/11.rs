@@ -1,10 +1,10 @@
 use anyhow::*;
 use aoc_2026::*;
-use code_timing_macros::time_snippet;
 use const_format::concatcp;
 use std::fs::read_to_string;
 use std::ops::RangeInclusive;
 use std::str::FromStr;
+use std::time::Instant;
 
 const DAY: &str = "11";
 const INPUT_FILE: &str = concatcp!("input/", DAY, ".txt");
@@ -187,20 +187,22 @@ fn main() -> Result<()> {
     //region Part 1
     println!("=== Part 1 ===");
     assert_eq!(3545, exec_instructions(&test_instructions));
-
+    let start = Instant::now();
     println!(
-        "Result = {}",
-        time_snippet!(exec_instructions(&instructions))
+        "Result = {} took {:?}",
+        exec_instructions(&instructions),
+        start.elapsed()
     );
     //endregion
 
     //region Part 2
     println!("=== Part 2 ===");
     assert_eq!(40, reverse_instructions(&test_instructions));
-
+    let start = Instant::now();
     println!(
-        "Result = {}",
-        time_snippet!(reverse_instructions(&instructions))
+        "Result = {} took {:?}",
+        reverse_instructions(&instructions),
+        start.elapsed()
     );
     //endregion
 

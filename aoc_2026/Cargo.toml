@@ -3,9 +3,11 @@ name = "aoc_2026"
 version = "0.1.0"
 edition = "2024"
 
+[profile.dev]
+opt-level = 2
+
 [dependencies]
 anyhow = "1.0.100"
-code-timing-macros = { version = "0.0.6", features = ["tracing"] }
 const_format = "0.2.35"
 itertools = "0.15.0"
 

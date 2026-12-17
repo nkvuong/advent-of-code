@@ -1,11 +1,11 @@
 use anyhow::*;
 use aoc_2025::*;
-use code_timing_macros::time_snippet;
 use const_format::concatcp;
 use std::collections::HashMap;
 use std::fs::File;
+use std::hash::{DefaultHasher, Hash, Hasher};
 use std::io::{BufRead, BufReader};
-use std::hash::{Hash, DefaultHasher, Hasher};
+use std::time::Instant;
 
 const DAY: &str = "10";
 const INPUT_FILE: &str = concatcp!("input/", DAY, ".txt");
@@ -98,11 +98,7 @@ impl Machine {
         let combinations = Machine::get_combinations(&self.buttons, self.lights.len());
         let mut sorted_combos: Vec<_> = combinations.into_iter().collect();
         sorted_combos.sort_by_key(|(combo, _)| combo.len());
-        Machine::min_joltage_pressed_helper(
-            &sorted_combos,
-            &self.joltages,
-            &mut cache,
-        )
+        Machine::min_joltage_pressed_helper(&sorted_combos, &self.joltages, &mut cache)
     }
 
     fn min_joltage_pressed_helper(
@@ -171,10 +167,10 @@ fn main() -> Result<()> {
     }
 
     assert_eq!(7, part1(BufReader::new(TEST.as_bytes()))?);
-
+    let start = Instant::now();
     let input_file = BufReader::new(File::open(INPUT_FILE)?);
-    let result = time_snippet!(part1(input_file)?);
-    println!("Result = {}", result);
+    let result = part1(input_file)?;
+    println!("Result = {} took {:?}", result, start.elapsed());
     //endregion
 
     //region Part 2
@@ -189,10 +185,10 @@ fn main() -> Result<()> {
     }
 
     assert_eq!(33, part2(BufReader::new(TEST.as_bytes()))?);
-
+    let start = Instant::now();
     let input_file = BufReader::new(File::open(INPUT_FILE)?);
-    let result = time_snippet!(part2(input_file)?);
-    println!("Result = {}", result);
+    let result = part2(input_file)?;
+    println!("Result = {} took {:?}", result, start.elapsed());
     //endregion
 
     Ok(())

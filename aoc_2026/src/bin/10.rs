@@ -1,11 +1,11 @@
 use anyhow::*;
 use aoc_2026::*;
-use code_timing_macros::time_snippet;
 use const_format::concatcp;
 use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashMap, VecDeque};
 use std::fs::read_to_string;
 use std::str::FromStr;
+use std::time::Instant;
 
 const DAY: &str = "10";
 const INPUT_FILE: &str = concatcp!("input/", DAY, ".txt");
@@ -128,7 +128,6 @@ impl Region {
         unreachable!("No valid path to shelters found")
     }
 
-
     // generating the next moves
     fn next_states(&self, state: &[Pos], mode: Mode) -> Vec<Vec<Pos>> {
         let dirs = [(-1, 0), (1, 0), (0, -1), (0, 1)];
@@ -187,7 +186,7 @@ impl Region {
     }
 
     // Run BFS backward from each shelter to calculate the shortest paths from each point to the each of the shelter
-    // we use this for A* heuristic, 
+    // we use this for A* heuristic,
     fn compute_shelter_dists(&self) -> Vec<Vec<Vec<usize>>> {
         let (rows, cols) = (self.grid.len(), self.grid[0].len());
         let dirs = [(-1, 0), (1, 0), (0, -1), (0, 1)];
@@ -254,7 +253,7 @@ impl Region {
                 }
             }
         }
-        // Since no two robots can end on the same shelter, we assign each of the k robots to a distinct shelter, 
+        // Since no two robots can end on the same shelter, we assign each of the k robots to a distinct shelter,
         // and try all valid assignments via dfs
         let mut best = usize::MAX;
         dfs(0, 0, robots, dists, 0, &mut best, mode);
@@ -276,14 +275,12 @@ fn main() -> Result<()> {
             .map(|r| r.min_instructions(Mode::Individual))
             .product()
     );
-
-    let result: usize = time_snippet!(
-        regions
-            .iter()
-            .map(|r| r.min_instructions(Mode::Individual))
-            .product()
-    );
-    println!("Result = {}", result);
+    let start = Instant::now();
+    let result: usize = regions
+        .iter()
+        .map(|r| r.min_instructions(Mode::Individual))
+        .product();
+    println!("Result = {} took {:?}", result, start.elapsed());
     //endregion
 
     //region Part 2
@@ -296,13 +293,11 @@ fn main() -> Result<()> {
             .product()
     );
 
-    let result: usize = time_snippet!(
-        regions
-            .iter()
-            .map(|r| r.min_instructions(Mode::Broadcast))
-            .product()
-    );
-    println!("Result = {}", result);
+    let result: usize = regions
+        .iter()
+        .map(|r| r.min_instructions(Mode::Broadcast))
+        .product();
+    println!("Result = {} took {:?}", result, start.elapsed());
     //endregion
 
     Ok(())

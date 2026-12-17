@@ -1,10 +1,10 @@
 use anyhow::*;
 use aoc_2025::*;
-use code_timing_macros::time_snippet;
 use const_format::concatcp;
 use std::collections::HashMap;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
+use std::time::Instant;
 
 const DAY: &str = "11";
 const INPUT_FILE: &str = concatcp!("input/", DAY, ".txt");
@@ -111,20 +111,14 @@ fn main() -> Result<()> {
         // start DFS from "you" to "out"
         let mut memo: HashMap<(String, Vec<bool>), usize> = HashMap::new();
         let visited_required: Vec<bool> = Vec::new();
-        Ok(graph.dfs_with_required(
-            "you",
-            "out",
-            &vec![],
-            visited_required,
-            &mut memo,
-        ))
+        Ok(graph.dfs_with_required("you", "out", &vec![], visited_required, &mut memo))
     }
 
     assert_eq!(5, part1(BufReader::new(TEST1.as_bytes()))?);
-
+    let start = Instant::now();
     let input_file = BufReader::new(File::open(INPUT_FILE)?);
-    let result = time_snippet!(part1(input_file)?);
-    println!("Result = {}", result);
+    let result = part1(input_file)?;
+    println!("Result = {} took {:?}", result, start.elapsed());
     //endregion
 
     //region Part 2
@@ -134,20 +128,15 @@ fn main() -> Result<()> {
         let graph: Graph = Graph::from_str(reader.lines().flatten().collect::<Vec<_>>().join("\n"));
         // start DFS from "svr" to "out", making sure that "dac" and "fft" are visited at least once
         let mut memo: HashMap<(String, Vec<bool>), usize> = HashMap::new();
-        Ok(graph.dfs_with_required(
-            "svr",
-            "out",
-            &vec!["dac", "fft"],
-            vec![false; 2],
-            &mut memo,
-        ))
+        Ok(graph.dfs_with_required("svr", "out", &vec!["dac", "fft"], vec![false; 2], &mut memo))
     }
 
     assert_eq!(2, part2(BufReader::new(TEST2.as_bytes()))?);
 
+    let start = Instant::now();
     let input_file = BufReader::new(File::open(INPUT_FILE)?);
-    let result = time_snippet!(part2(input_file)?);
-    println!("Result = {}", result);
+    let result = part2(input_file)?;
+    println!("Result = {} took {:?}", result, start.elapsed());
     //endregion
 
     Ok(())
